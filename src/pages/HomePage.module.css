@@ -200,6 +200,10 @@
   scrollbar-width: none;
 }
 
+.horizontalShelfRolling {
+  scroll-snap-type: none;
+}
+
 .horizontalShelf::-webkit-scrollbar {
   display: none;
 }

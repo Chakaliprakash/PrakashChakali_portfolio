@@ -34,17 +34,34 @@ export default function HomePage() {
 
   useEffect(() => {
     if (prefersReduced || !autoScroll || shelfPaused) return;
-    const id = setInterval(() => {
-      const el = shelfRef.current;
-      if (!el) return;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      if (el.scrollLeft >= maxScroll - 8) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: 410, behavior: "smooth" });
+    const el = shelfRef.current;
+    if (!el) return;
+
+    const firstCard = el.children[0];
+    const loopStartCard = el.children[SITE_DATA.collections.length];
+    const loopWidth =
+      firstCard && loopStartCard
+        ? loopStartCard.offsetLeft - firstCard.offsetLeft
+        : el.scrollWidth / 2;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    let virtualScroll = el.scrollLeft;
+    const speedPxPerSec = 52;
+
+    const tick = (now) => {
+      const dt = Math.min(now - lastTime, 64);
+      lastTime = now;
+      virtualScroll += (speedPxPerSec * dt) / 1000;
+      if (loopWidth > 0 && virtualScroll >= loopWidth) {
+        virtualScroll -= loopWidth;
       }
-    }, 3200);
-    return () => clearInterval(id);
+      el.scrollLeft = virtualScroll;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, [prefersReduced, autoScroll, shelfPaused]);
 
   const sendRequest = () => {
@@ -179,18 +196,22 @@ export default function HomePage() {
 
         <div
           ref={shelfRef}
-          className={styles.horizontalShelf}
+          className={`${styles.horizontalShelf} ${
+            autoScroll && !shelfPaused && !prefersReduced ? styles.horizontalShelfRolling : ""
+          }`}
           onMouseEnter={() => setShelfPaused(true)}
           onMouseLeave={() => setShelfPaused(false)}
           onFocus={() => setShelfPaused(true)}
           onBlur={() => setShelfPaused(false)}
         >
-          {SITE_DATA.collections.map((item) => {
+          {[...SITE_DATA.collections, ...SITE_DATA.collections].map((item, idx) => {
+            const isClone = idx >= SITE_DATA.collections.length;
             const isDarkCard = item.id === "sentinelx" || item.id === "mysterystay";
             return (
               <article
-                key={item.id}
+                key={`${item.id}-${isClone ? "clone" : "orig"}`}
                 className={`${styles.productCard} ${isDarkCard ? styles.productCardDark : ""}`}
+                aria-hidden={isClone ? "true" : undefined}
               >
                 <div className={styles.productCardTop}>
                   <p className={styles.cardEyebrow}>
@@ -198,11 +219,17 @@ export default function HomePage() {
                     {item.status ? ` · ${item.status}` : ""}
                   </p>
                   <h3 className={styles.cardTitle}>
-                    <Link to={`/work/${item.id}`}>{item.title}</Link>
+                    <Link to={`/work/${item.id}`} tabIndex={isClone ? -1 : undefined}>
+                      {item.title}
+                    </Link>
                   </h3>
                   <p className={styles.cardSub}>{item.problem}</p>
                   <div className={styles.cardActions}>
-                    <Link to={`/work/${item.id}`} className={styles.cardActionPrimary}>
+                    <Link
+                      to={`/work/${item.id}`}
+                      className={styles.cardActionPrimary}
+                      tabIndex={isClone ? -1 : undefined}
+                    >
                       Case study
                     </Link>
                     <a
@@ -210,6 +237,7 @@ export default function HomePage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.cardActionLink}
+                      tabIndex={isClone ? -1 : undefined}
                     >
                       GitHub
                     </a>
@@ -219,6 +247,7 @@ export default function HomePage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.cardActionLink}
+                        tabIndex={isClone ? -1 : undefined}
                       >
                         Live demo
                       </a>
@@ -226,8 +255,13 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <Link to={`/work/${item.id}`} className={styles.cardMedia} aria-label={`${item.title} case study`}>
-                  <img src={item.image} alt={item.title} loading="lazy" />
+                <Link
+                  to={`/work/${item.id}`}
+                  className={styles.cardMedia}
+                  aria-label={`${item.title} case study`}
+                  tabIndex={isClone ? -1 : undefined}
+                >
+                  <img src={item.image} alt={isClone ? "" : item.title} loading="lazy" />
                 </Link>
               </article>
             );
