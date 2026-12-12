@@ -1,44 +1,38 @@
 # Prakash Chakali — Software Engineer Portfolio
 
-A clean, production-quality personal portfolio for **Prakash Chakali**, Software Engineer specializing in Java Backend Development and Full-Stack Engineering.
+Personal portfolio built with **React**, **Vite**, **React Router**, **CSS Modules**, **Motion**, and **Lenis**.
 
-Built strictly with **HTML5**, **CSS3**, and **Vanilla ES6+ JavaScript** — zero frameworks, zero build steps, and zero heavy animation libraries.
+- **Live Site**: https://prakash-chakali-portfolio.vercel.app
+- **GitHub**: https://github.com/Chakaliprakash
 
 ## Structure
 
-```
-Portfolio_Assessment/
+```text
 ├── index.html
-├── robots.txt
-├── sitemap.xml
-├── css/
-│   ├── style.css
-│   ├── animations.css
-│   └── responsive.css
-├── js/
-│   ├── config.js
-│   ├── main.js
-│   ├── navigation.js
-│   ├── animations.js
-│   └── interactions.js
-└── assets/
-    ├── icons/
-    │   └── favicon.svg
-    └── documents/
-        └── Prakash_Chakali_Resume.pdf
+├── package.json
+├── vite.config.js
+├── vercel.json
+├── public/
+│   ├── documents/Prakash_Chakali_Resume.pdf
+│   ├── icons/
+│   ├── images/
+│   ├── robots.txt
+│   └── sitemap.xml
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── data/portfolio.js
+    ├── hooks/useCapabilities.js
+    ├── styles/
+    ├── components/
+    │   └── demos/
+    └── pages/
 ```
 
-## Configuration
-
-Update `js/config.js` to configure:
-- `availability.isAvailable`: Toggle the availability indicator (`false` by default).
-- `profiles.linkedin` / `profiles.github`: Add your LinkedIn and GitHub profile URLs.
-- `projects.<id>.repoUrl`: Add GitHub repository URLs for each project.
-
-## Local Preview
-
-Serve the directory with any static HTTP server (ES modules require HTTP rather than `file://`), for example:
+## Development
 
 ```bash
-npx serve .
+npm install
+npm run dev
+npm run build
 ```
