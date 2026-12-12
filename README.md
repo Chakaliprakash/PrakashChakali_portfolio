@@ -1,9 +1,16 @@
-# Prakash Chakali — Software Engineer Portfolio
+<div align="center">
 
-Personal portfolio built with **React**, **Vite**, **React Router**, **CSS Modules**, **Motion**, and **Lenis**.
+# Prakash Chakali · Portfolio
 
-- **Live Site**: https://prakash-chakali-portfolio.vercel.app
-- **GitHub**: https://github.com/Chakaliprakash
+<p><em>The source code for Prakash Chakali's personal engineering portfolio, built with React, Vite, React Router, and modern motion.</em></p>
+
+[Repository](https://github.com/Chakaliprakash/PrakashChakali_portfolio) · [Issues](https://github.com/Chakaliprakash/PrakashChakali_portfolio/issues) · [Developer portfolio](https://prakash-chakali-portfolio.vercel.app/)
+
+<sub>Prakash Chakali · Project documentation</sub>
+
+</div>
+
+---
 
 ## Structure
 
@@ -36,3 +43,4 @@ npm install
 npm run dev
 npm run build
 ```
+
