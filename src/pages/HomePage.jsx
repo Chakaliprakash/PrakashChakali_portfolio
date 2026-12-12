@@ -25,6 +25,13 @@ export default function HomePage() {
   const [autoScroll, setAutoScroll] = useState(true);
   const [shelfPaused, setShelfPaused] = useState(false);
   const timerRef = useRef(null);
+  const scrollDirRef = useRef(1);
+  const manualOverrideUntilRef = useRef(0);
+  const shelfPausedRef = useRef(false);
+
+  useEffect(() => {
+    shelfPausedRef.current = shelfPaused;
+  }, [shelfPaused]);
 
   useEffect(() => {
     return () => {
@@ -33,36 +40,47 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (prefersReduced || !autoScroll || shelfPaused) return;
+    if (prefersReduced || !autoScroll) return;
     const el = shelfRef.current;
     if (!el) return;
-
-    const firstCard = el.children[0];
-    const loopStartCard = el.children[SITE_DATA.collections.length];
-    const loopWidth =
-      firstCard && loopStartCard
-        ? loopStartCard.offsetLeft - firstCard.offsetLeft
-        : el.scrollWidth / 2;
 
     let rafId = 0;
     let lastTime = performance.now();
     let virtualScroll = el.scrollLeft;
-    const speedPxPerSec = 52;
+    let currentSpeed = shelfPausedRef.current ? 0 : 24;
+    const baseSpeed = 24;
 
     const tick = (now) => {
       const dt = Math.min(now - lastTime, 64);
       lastTime = now;
-      virtualScroll += (speedPxPerSec * dt) / 1000;
-      if (loopWidth > 0 && virtualScroll >= loopWidth) {
-        virtualScroll -= loopWidth;
+
+      const targetSpeed = shelfPausedRef.current ? 0 : baseSpeed;
+      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 0.008);
+
+      if (now < manualOverrideUntilRef.current || currentSpeed <= 0.05) {
+        virtualScroll = el.scrollLeft;
+        rafId = requestAnimationFrame(tick);
+        return;
       }
-      el.scrollLeft = virtualScroll;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll > 0) {
+        virtualScroll += (currentSpeed * scrollDirRef.current * dt) / 1000;
+        if (virtualScroll >= maxScroll) {
+          virtualScroll = maxScroll;
+          scrollDirRef.current = -1;
+        } else if (virtualScroll <= 0) {
+          virtualScroll = 0;
+          scrollDirRef.current = 1;
+        }
+        el.scrollLeft = virtualScroll;
+      }
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [prefersReduced, autoScroll, shelfPaused]);
+  }, [prefersReduced, autoScroll]);
 
   const sendRequest = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -88,7 +106,8 @@ export default function HomePage() {
 
   const scrollShelf = (dir) => {
     if (!shelfRef.current) return;
-    shelfRef.current.scrollBy({ left: dir * 420, behavior: "smooth" });
+    manualOverrideUntilRef.current = performance.now() + 550;
+    shelfRef.current.scrollBy({ left: dir * 336, behavior: "smooth" });
   };
 
   const activeLayer = layers[activeLayerIdx];
@@ -163,7 +182,7 @@ export default function HomePage() {
         <div className="container">
           <div className={styles.shelfHeader}>
             <h2 className={styles.shelfTitle}>
-              <span>The latest. </span>
+              <span>Projects. </span>
               <span className={styles.shelfMuted}>Take a look at what I&apos;ve built, right now.</span>
             </h2>
             <div className={styles.shelfControls}>
@@ -204,14 +223,12 @@ export default function HomePage() {
           onFocus={() => setShelfPaused(true)}
           onBlur={() => setShelfPaused(false)}
         >
-          {[...SITE_DATA.collections, ...SITE_DATA.collections].map((item, idx) => {
-            const isClone = idx >= SITE_DATA.collections.length;
+          {SITE_DATA.collections.map((item) => {
             const isDarkCard = item.id === "sentinelx" || item.id === "mysterystay";
             return (
               <article
-                key={`${item.id}-${isClone ? "clone" : "orig"}`}
+                key={item.id}
                 className={`${styles.productCard} ${isDarkCard ? styles.productCardDark : ""}`}
-                aria-hidden={isClone ? "true" : undefined}
               >
                 <div className={styles.productCardTop}>
                   <p className={styles.cardEyebrow}>
@@ -219,17 +236,11 @@ export default function HomePage() {
                     {item.status ? ` · ${item.status}` : ""}
                   </p>
                   <h3 className={styles.cardTitle}>
-                    <Link to={`/work/${item.id}`} tabIndex={isClone ? -1 : undefined}>
-                      {item.title}
-                    </Link>
+                    <Link to={`/work/${item.id}`}>{item.title}</Link>
                   </h3>
                   <p className={styles.cardSub}>{item.problem}</p>
                   <div className={styles.cardActions}>
-                    <Link
-                      to={`/work/${item.id}`}
-                      className={styles.cardActionPrimary}
-                      tabIndex={isClone ? -1 : undefined}
-                    >
+                    <Link to={`/work/${item.id}`} className={styles.cardActionPrimary}>
                       Case study
                     </Link>
                     <a
@@ -237,7 +248,6 @@ export default function HomePage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.cardActionLink}
-                      tabIndex={isClone ? -1 : undefined}
                     >
                       GitHub
                     </a>
@@ -247,7 +257,6 @@ export default function HomePage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.cardActionLink}
-                        tabIndex={isClone ? -1 : undefined}
                       >
                         Live demo
                       </a>
@@ -259,9 +268,8 @@ export default function HomePage() {
                   to={`/work/${item.id}`}
                   className={styles.cardMedia}
                   aria-label={`${item.title} case study`}
-                  tabIndex={isClone ? -1 : undefined}
                 >
-                  <img src={item.image} alt={isClone ? "" : item.title} loading="lazy" />
+                  <img src={item.image} alt={item.title} loading="lazy" />
                 </Link>
               </article>
             );

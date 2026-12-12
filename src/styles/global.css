@@ -6,7 +6,7 @@
 
 html {
   scroll-padding-top: calc(var(--header-height) + 1rem);
-  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {

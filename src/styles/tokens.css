@@ -3,8 +3,8 @@
   --apple-bg: #F5F5F7;
   --apple-surface: #FFFFFF;
   --apple-surface-alt: #FBFBFD;
-  --apple-ink: #1D1D1F;
-  --apple-ink-muted: #6E6E73;
+  --apple-ink: #111114;
+  --apple-ink-muted: #4A4A52;
   --apple-blue: #0071E3;
   --apple-blue-hover: #0077ED;
   --apple-border: #D2D2D7;
@@ -23,8 +23,8 @@
   --collection-sky: #8FD0E8;
 
   /* Typography */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Motion */
