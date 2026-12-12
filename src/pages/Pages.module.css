@@ -1,0 +1,286 @@
+.band {
+  padding-block: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+.sectionHeading {
+  font-size: clamp(2rem, 4vw, 2.875rem);
+  margin-bottom: 0.75rem;
+}
+
+.lead {
+  max-width: 56ch;
+  color: var(--apple-ink-muted);
+  font-size: 1.0625rem;
+}
+
+/* Work Page */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.filterChip {
+  min-height: 36px;
+  padding: 0.375rem 0.9375rem;
+  background-color: var(--apple-surface);
+  border: 1px solid var(--apple-border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.filterChipActive {
+  background-color: var(--apple-ink);
+  color: var(--apple-surface);
+  border-color: var(--apple-ink);
+}
+
+.workCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.workProjectCard {
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background-color: var(--apple-surface);
+  color: var(--apple-ink);
+  box-shadow: var(--apple-shadow);
+  transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
+}
+
+.workProjectCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--apple-shadow-hover);
+}
+
+.workCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--apple-ink-muted);
+}
+
+.workCardTitle {
+  font-size: 1.625rem;
+}
+
+.workCardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.workCardBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.4375rem 1rem;
+  border-radius: 999px;
+  background-color: var(--apple-blue);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.workCardBtn:hover {
+  background-color: var(--apple-blue-hover);
+}
+
+.workCardBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.4375rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--apple-border);
+  background-color: var(--apple-surface);
+  color: var(--apple-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Case Study */
+.caseHero {
+  position: relative;
+  padding-block: clamp(3rem, 5.5vw, 4.5rem);
+  background-color: var(--apple-surface);
+  border-bottom: 1px solid var(--apple-border);
+}
+
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.caseTitle {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  margin-block: 0.5rem 1rem;
+}
+
+.caseBody {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.caseTwoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.caseBlock {
+  padding: 1.75rem;
+  border-radius: 18px;
+  background-color: var(--apple-surface);
+  box-shadow: var(--apple-shadow);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.caseBlock h2 {
+  font-size: 1.375rem;
+}
+
+.decisions {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--apple-ink-muted);
+}
+
+.decisions li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.decisions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--apple-blue);
+}
+
+/* About */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.aboutCopy {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  max-width: 56ch;
+  color: var(--apple-ink-muted);
+}
+
+.credGrid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.credBox {
+  padding: 1.75rem;
+  border-radius: 18px;
+  background-color: var(--apple-surface);
+  box-shadow: var(--apple-shadow);
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Contact Form */
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 1.125rem;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background-color: var(--apple-surface);
+  box-shadow: var(--apple-shadow);
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.field input,
+.field textarea {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--apple-border);
+  border-radius: 10px;
+  background-color: var(--apple-bg);
+  min-height: 44px;
+}
+
+.fieldError {
+  color: var(--collection-vermilion);
+  font-size: 0.8125rem;
+}
+
+.formStatusOk {
+  padding: 0.875rem;
+  border-radius: 10px;
+  background-color: #ECFDF5;
+  color: #065F46;
+  font-weight: 500;
+}
+
+.formStatusErr {
+  padding: 0.875rem;
+  border-radius: 10px;
+  background-color: #FEF2F2;
+  color: #991B1B;
+  font-weight: 500;
+}
+
+.notFound {
+  min-height: 68vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding-block: 4rem;
+}
+
+@media (max-width: 1023px) {
+  .workCards,
+  .caseGrid,
+  .caseTwoCol,
+  .aboutGrid,
+  .credGrid,
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}

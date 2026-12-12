@@ -1,0 +1,123 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  height: var(--header-height);
+  background-color: rgba(245, 245, 247, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--apple-border-subtle);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--apple-ink);
+  white-space: nowrap;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--apple-border);
+  flex-shrink: 0;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--apple-ink);
+  color: var(--apple-surface);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(29, 29, 31, 0.82);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--apple-ink);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resumePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--apple-blue);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.resumePill:hover {
+  background-color: var(--apple-blue-hover);
+}
+
+.mobileBtn {
+  display: none;
+  padding: 0.25rem 0.625rem;
+  background: transparent;
+  border: 1px solid var(--apple-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.mobileDrawer {
+  background-color: var(--apple-surface);
+  border-bottom: 1px solid var(--apple-border);
+  padding: 1rem var(--gutter) 1.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mobileDrawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--apple-border-subtle);
+}
+
+@media (max-width: 767px) {
+  .nav {
+    display: none;
+  }
+
+  .mobileBtn {
+    display: inline-flex;
+  }
+}

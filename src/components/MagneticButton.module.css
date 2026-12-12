@@ -1,0 +1,60 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  background: transparent;
+  transition: transform 0.2s var(--ease-lookbook), color 0.22s ease;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform: translateY(101%);
+  transition: transform 0.28s var(--ease-lookbook);
+  z-index: 0;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover .fill {
+  transform: translateY(0%);
+}
+
+.ink {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.ink .fill {
+  background-color: var(--collection-vermilion);
+}
+
+.paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.paper .fill {
+  background-color: var(--color-ink);
+}
+
+.paper:hover {
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

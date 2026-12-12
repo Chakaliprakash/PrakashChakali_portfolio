@@ -1,0 +1,387 @@
+export const SITE_DATA = {
+  person: {
+    name: "Prakash Chakali",
+    role: "Software Engineer",
+    headlineLines: [
+      "Engineering systems",
+      "that scale. Building",
+      "solutions that matter.",
+    ],
+    heroLine:
+      "I build Java and Spring Boot backends, database internals, and full-stack systems.",
+    location: "Hyderabad, Telangana, India",
+    email: "prakashchakali6216@gmail.com",
+    resumeUrl: "/documents/Prakash_Chakali_Resume.pdf",
+    web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || "",
+    links: {
+      github: "https://github.com/Chakaliprakash",
+      linkedin: "",
+    },
+  },
+
+  routeCurtains: {
+    "/": "#5B2A4E",
+    "/work": "#1F2A63",
+    "/about": "#1F4D3A",
+    "/contact": "#B93A22",
+  },
+
+  requestTraceLayers: [
+    {
+      id: "gateway",
+      name: "API Gateway",
+      swatch: "#5B2A4E",
+      ink: "#F2B6C6",
+      explanation:
+        "Routes incoming HTTP requests, enforces rate limits, and validates payload shape.",
+      payload: "POST /api/v1/bookings  ·  HTTP/1.1  ·  TLS 1.3",
+    },
+    {
+      id: "auth",
+      name: "Auth",
+      swatch: "#1F2A63",
+      ink: "#8FD0E8",
+      explanation:
+        "Verifies stateless JWT signatures or API keys and attaches role claims.",
+      payload: "Bearer JWT verified  ·  Role: PARTNER_ADMIN",
+    },
+    {
+      id: "spring",
+      name: "Spring Boot",
+      swatch: "#B93A22",
+      ink: "#F7F6F2",
+      explanation:
+        "Executes transactional domain rules, optimistic locking, and service orchestration.",
+      payload: "@Transactional  ·  @Version lock acquired",
+    },
+    {
+      id: "database",
+      name: "Database",
+      swatch: "#1F4D3A",
+      ink: "#F2DC5D",
+      explanation:
+        "Persists relational state in MySQL/PostgreSQL or checks Redis TTL windows.",
+      payload: "COMMIT  ·  MySQL InnoDB + Redis cache updated",
+    },
+    {
+      id: "response",
+      name: "Response",
+      swatch: "#F2DC5D",
+      ink: "#1F2A63",
+      explanation:
+        "Serializes deterministic JSON with centralized error mapping and status codes.",
+      payload: "200 OK  ·  Deterministic JSON payload returned",
+    },
+  ],
+
+  whatIBuild: [
+    {
+      title: "RESTful APIs & Domain Backends",
+      swatch: "#5B2A4E",
+      ink: "#F2B6C6",
+      summary:
+        "Layered Java 21 and Spring Boot services with clean validation, DTO boundaries, and centralized exception handling.",
+    },
+    {
+      title: "Security & Access Control",
+      swatch: "#1F2A63",
+      ink: "#8FD0E8",
+      summary:
+        "Stateless JWT authentication, role-based authorization, API key ingestion checks, and optimistic locking.",
+    },
+    {
+      title: "Full-Stack Applications",
+      swatch: "#B93A22",
+      ink: "#F7F6F2",
+      summary:
+        "Responsive React interfaces wired cleanly to relational MySQL, PostgreSQL, and Redis persistence.",
+    },
+    {
+      title: "AI & Retrieval Integration",
+      swatch: "#1F4D3A",
+      ink: "#F2DC5D",
+      summary:
+        "Grounded Gemini API workflows backed by Trie, HashMap, and PriorityQueue document ranking.",
+    },
+  ],
+
+  howIWork: [
+    {
+      title: "Reliability first",
+      detail:
+        "Transactions, optimistic locks, and predictable error states come before surface features.",
+    },
+    {
+      title: "Understand the internals",
+      detail:
+        "Building engines like MiniDB from scratch sharpens how I use Spring Data JPA and SQL in production.",
+    },
+    {
+      title: "Simple, testable boundaries",
+      detail:
+        "Clear separation between transport, security filters, domain services, and persistence.",
+    },
+  ],
+
+  collections: [
+    {
+      id: "mysterystay",
+      title: "MysteryStay",
+      subtitle: "Hotel Inventory Brokerage Platform",
+      status: "Live",
+      bg: "#5B2A4E",
+      fg: "#F2B6C6",
+      surface: "#4C2141",
+      border: "rgba(242, 182, 198, 0.28)",
+      image: "/images/mysterystay.jpg",
+      problem:
+        "Hotels carry perishable unsold room inventory, yet public discounting erodes brand pricing parity.",
+      solution:
+        "An intelligent masked hotel booking platform that sells unsold rooms at discounted rates and reveals property identity only after reservation confirmation, paired with an interactive DSA Laboratory.",
+      decisions: [
+        "Masked property identity until booking confirmation to protect hotel rate parity.",
+        "Role-based access control separating partner inventory APIs from guest search.",
+        "Interactive DSA Laboratory demonstrating searching, sorting, and matching.",
+      ],
+      architectureNodes: [
+        { label: "React UI", sub: "Search + DSA Lab" },
+        { label: "Spring Security", sub: "RBAC + Roles" },
+        { label: "Booking Service", sub: "Masked Workflow" },
+        { label: "MySQL + JPA", sub: "Inventory Lock" },
+      ],
+      stack: ["Java", "Spring Boot", "React.js", "MySQL", "Hibernate", "JPA", "DSA"],
+      githubUrl: "https://github.com/Chakaliprakash/mystery_stay",
+      liveUrl: "https://mysterystay-six.vercel.app",
+    },
+    {
+      id: "bidsecure",
+      title: "BidSecure",
+      subtitle: "Secure Real-Time Auction Backend",
+      status: "Backend System",
+      bg: "#B93A22",
+      fg: "#F7F6F2",
+      surface: "#9F301B",
+      border: "rgba(247, 246, 242, 0.28)",
+      image: "/images/projects.jpg",
+      problem:
+        "Simultaneous bid submissions can cause lost updates, race conditions, and unauthorized state mutations.",
+      solution:
+        "A Spring Boot auction backend enforcing stateless JWT authentication, role-based authorization, JPA optimistic locking, automated expiration, and centralized exception handling.",
+      decisions: [
+        "Applied JPA @Version optimistic locking to reject stale concurrent bids with 409 Conflict.",
+        "Stateless JWT filter chain with role-based endpoint guards.",
+        "Scheduled auction expiration and centralized @RestControllerAdvice error mapping.",
+      ],
+      architectureNodes: [
+        { label: "REST Client", sub: "Concurrent Bids" },
+        { label: "JWT Filter", sub: "Stateless Auth" },
+        { label: "Auction Service", sub: "@Version Check" },
+        { label: "MySQL", sub: "Atomic Commit" },
+      ],
+      stack: ["Java", "Spring Boot", "Spring Security", "JWT", "Hibernate", "MySQL"],
+      githubUrl: "https://github.com/Chakaliprakash",
+      liveUrl: "",
+    },
+    {
+      id: "minidb",
+      title: "MiniDB",
+      subtitle: "In-Memory SQL Database Engine",
+      status: "Core Java",
+      bg: "#1F4D3A",
+      fg: "#F2DC5D",
+      surface: "#183E2E",
+      border: "rgba(242, 220, 93, 0.28)",
+      image: "/images/skills.jpg",
+      problem:
+        "High-level ORMs hide how SQL tokenization, query parsing, indexing, and row storage work internally.",
+      solution:
+        "A lightweight relational database engine built from scratch in Core Java with a regex SQL tokenizer/parser, CREATE TABLE, INSERT, SELECT, conditional WHERE filtering, HashMap indexing, and immutable Java Records.",
+      decisions: [
+        "Regex-driven SQL tokenizer and recursive command parser in pure Core Java.",
+        "HashMap-backed indexing for fast conditional WHERE lookups.",
+        "Immutable row storage modeled with Java Records.",
+      ],
+      architectureNodes: [
+        { label: "SQL Input", sub: "CLI String" },
+        { label: "Tokenizer", sub: "Regex Lexer" },
+        { label: "Query Engine", sub: "WHERE Filter" },
+        { label: "HashMap Store", sub: "Java Records" },
+      ],
+      stack: ["Core Java", "Data Structures", "Regex"],
+      githubUrl: "https://github.com/Chakaliprakash/MiniDB",
+      liveUrl: "",
+    },
+    {
+      id: "sentinelx",
+      title: "SentinelX",
+      subtitle: "Cybersecurity Detection Platform",
+      status: "In development",
+      bg: "#1F2A63",
+      fg: "#8FD0E8",
+      surface: "#182150",
+      border: "rgba(143, 208, 232, 0.28)",
+      image: "/images/hero.jpg",
+      problem:
+        "Security teams face noisy login anomalies and duplicate alerts across distributed ingestion endpoints.",
+      solution:
+        "A Java 21 and Redis security platform for API-key authenticated event ingestion, JWT analyst access control, failed-login detection, alert deduplication, and behavioral risk analysis.",
+      decisions: [
+        "Separated ingestion API key auth from analyst JWT sessions.",
+        "Redis TTL sliding windows for failed-login thresholds and alert deduplication.",
+        "Behavioral risk scoring pipeline feeding incident triage.",
+      ],
+      architectureNodes: [
+        { label: "Event Ingest", sub: "API Key Auth" },
+        { label: "Risk Engine", sub: "Login Thresholds" },
+        { label: "Redis Cache", sub: "Deduplication" },
+        { label: "MySQL + React", sub: "Incident UI" },
+      ],
+      stack: ["Java 21", "Spring Boot", "Spring Security", "MySQL", "Redis", "React"],
+      githubUrl: "https://github.com/Chakaliprakash/SentinelX",
+      liveUrl: "",
+    },
+    {
+      id: "citewise",
+      title: "CiteWise",
+      subtitle: "AI-Powered Document Research Platform",
+      status: "Codegnan Hackathon Build",
+      bg: "#F2DC5D",
+      fg: "#1F2A63",
+      surface: "#E7CF49",
+      border: "rgba(31, 42, 99, 0.24)",
+      image: "/images/about.jpg",
+      problem:
+        "General LLM responses often lack verifiable grounding in uploaded source documents.",
+      solution:
+        "Built as Full-Stack Team Lead (team of 3) in a 12-hour hackathon: extracts document text, indexes and ranks passages with HashMap, Trie, and PriorityQueue, and grounds Google Gemini API answers with citations.",
+      decisions: [
+        "Indexed extracted document chunks with HashMap and Trie structures.",
+        "Ranked Top-K passages using PriorityQueue before prompting Gemini API.",
+        "Attached verifiable document and chunk citations to every answer.",
+      ],
+      architectureNodes: [
+        { label: "PDF Upload", sub: "Text Extraction" },
+        { label: "DSA Index", sub: "Trie + HashMap" },
+        { label: "PriorityQueue", sub: "Top-K Ranking" },
+        { label: "Gemini API", sub: "Cited Answer" },
+      ],
+      stack: ["Java 21", "Spring Boot", "Gemini API", "React", "Data Structures"],
+      githubUrl: "https://github.com/Chakaliprakash/CiteWise",
+      liveUrl: "https://citewise-theta.vercel.app",
+    },
+  ],
+
+  skills: [
+    {
+      category: "Programming",
+      items: [
+        { name: "Java", projects: ["mysterystay", "bidsecure", "minidb", "sentinelx", "citewise"], swatch: "#B93A22" },
+        { name: "Python", projects: [], swatch: "#1F4D3A" },
+        { name: "SQL", projects: ["mysterystay", "bidsecure", "minidb", "sentinelx"], swatch: "#1F2A63" },
+        { name: "JavaScript", projects: ["mysterystay", "sentinelx", "citewise"], swatch: "#F2DC5D" },
+        { name: "HTML5", projects: ["mysterystay", "sentinelx", "citewise"], swatch: "#5B2A4E" },
+        { name: "CSS3", projects: ["mysterystay", "sentinelx", "citewise"], swatch: "#1F2A63" },
+      ],
+    },
+    {
+      category: "Backend",
+      items: [
+        { name: "Spring Boot", projects: ["mysterystay", "bidsecure", "sentinelx", "citewise"], swatch: "#1F4D3A" },
+        { name: "Spring Security", projects: ["bidsecure", "sentinelx"], swatch: "#1F2A63" },
+        { name: "Hibernate", projects: ["mysterystay", "bidsecure"], swatch: "#5B2A4E" },
+        { name: "JPA", projects: ["mysterystay", "bidsecure"], swatch: "#B93A22" },
+        { name: "REST APIs", projects: ["mysterystay", "bidsecure", "sentinelx", "citewise"], swatch: "#1F4D3A" },
+        { name: "JWT", projects: ["bidsecure", "sentinelx"], swatch: "#B93A22" },
+      ],
+    },
+    {
+      category: "Frontend",
+      items: [
+        { name: "React.js", projects: ["mysterystay", "sentinelx", "citewise"], swatch: "#1F2A63" },
+        { name: "Responsive UI Design", projects: ["mysterystay", "sentinelx", "citewise"], swatch: "#5B2A4E" },
+      ],
+    },
+    {
+      category: "Databases",
+      items: [
+        { name: "MySQL", projects: ["mysterystay", "bidsecure", "sentinelx"], swatch: "#1F2A63" },
+        { name: "PostgreSQL", projects: [], swatch: "#1F4D3A" },
+        { name: "Redis", projects: ["sentinelx"], swatch: "#B93A22" },
+      ],
+    },
+    {
+      category: "Core Computer Science",
+      items: [
+        { name: "DSA", projects: ["mysterystay", "minidb", "citewise"], swatch: "#5B2A4E" },
+        { name: "OOP", projects: ["mysterystay", "bidsecure", "minidb", "sentinelx", "citewise"], swatch: "#1F4D3A" },
+        { name: "DBMS", projects: ["mysterystay", "bidsecure", "minidb"], swatch: "#B93A22" },
+        { name: "Multithreading", projects: ["bidsecure", "sentinelx"], swatch: "#1F2A63" },
+        { name: "Concurrency", projects: ["bidsecure", "sentinelx"], swatch: "#B93A22" },
+        { name: "Operating Systems", projects: [], swatch: "#1B1A1E" },
+        { name: "Computer Networks", projects: ["sentinelx"], swatch: "#1F2A63" },
+      ],
+    },
+    {
+      category: "Tools & AI",
+      items: [
+        { name: "Git", projects: ["mysterystay", "bidsecure", "minidb", "sentinelx", "citewise"], swatch: "#B93A22" },
+        { name: "GitHub", projects: ["mysterystay", "bidsecure", "minidb", "sentinelx", "citewise"], swatch: "#1B1A1E" },
+        { name: "Maven", projects: ["mysterystay", "bidsecure", "sentinelx", "citewise"], swatch: "#5B2A4E" },
+        { name: "Docker", projects: ["mysterystay", "sentinelx"], swatch: "#1F2A63" },
+        { name: "Postman", projects: ["mysterystay", "bidsecure", "sentinelx", "citewise"], swatch: "#B93A22" },
+        { name: "GitHub Actions", projects: [], swatch: "#1F4D3A" },
+        { name: "IntelliJ IDEA", projects: ["mysterystay", "bidsecure", "minidb", "sentinelx", "citewise"], swatch: "#1B1A1E" },
+        { name: "Gemini API", projects: ["citewise"], swatch: "#1F2A63" },
+        { name: "Spring AI", projects: [], swatch: "#1F4D3A" },
+      ],
+    },
+  ],
+
+  internship: {
+    role: "Software Development Intern",
+    project: "MysteryStay — Full-Stack Hotel Inventory Platform",
+    image: "/images/mysterystay.jpg",
+    summary:
+      "Built the full-stack MysteryStay platform using Java, Spring Boot, React.js, MySQL, Hibernate, and JPA.",
+    highlights: [
+      "Engineered inventory and availability management with masked booking workflows.",
+      "Implemented role-based access control and layered REST API architecture.",
+      "Built multi-criteria search, filtering, and an interactive DSA Laboratory.",
+    ],
+  },
+
+  hackathon: {
+    organization: "Codegnan IT Solutions",
+    event: "12-Hour Intensive Hackathon",
+    date: "November 2026",
+    role: "Full-Stack Team Lead — CiteWise (Team of 3)",
+    image: "/images/about.jpg",
+    highlights: [
+      "Led a three-member team to build CiteWise within 12 hours.",
+      "Developed Java 21 and Spring Boot REST APIs for document upload and text extraction.",
+      "Integrated Google Gemini API for context-aware, citation-backed answers.",
+      "Applied HashMap, Trie, and PriorityQueue structures for retrieval and ranking.",
+    ],
+  },
+
+  about: {
+    headline: "Engineering with clarity. Solving problems with purpose.",
+    paragraphs: [
+      "I'm a Computer Science and Engineering graduate specializing in Cyber Security, with a strong interest in backend engineering, system design, and problem solving.",
+      "My development approach focuses on writing clean code, designing reliable APIs, understanding system internals, and building practical solutions to real-world problems.",
+      "I continuously explore Java ecosystem technologies, databases, distributed systems concepts, and emerging AI integrations.",
+    ],
+    education: {
+      institution: "Sri Indu College of Engineering and Technology",
+      degree: "B.Tech — Computer Science and Engineering (Cyber Security)",
+      period: "2022 – 2026",
+      cgpa: "CGPA: 7.6/10",
+    },
+    certifications: [
+      "Oracle Cloud Infrastructure 2025 AI Foundations Associate",
+      "Google Cloud Generative AI Program",
+      "Data Structures and Algorithms in Java — Smart Interviews",
+      "Cybersecurity Essentials — Cisco Networking Academy",
+    ],
+  },
+};
