@@ -22,6 +22,8 @@ export default function HomePage() {
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
   const [isTracing, setIsTracing] = useState(false);
   const [stackExpanded, setStackExpanded] = useState(false);
+  const [autoScroll, setAutoScroll] = useState(true);
+  const [shelfPaused, setShelfPaused] = useState(false);
   const timerRef = useRef(null);
 
   useEffect(() => {
@@ -29,6 +31,21 @@ export default function HomePage() {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (prefersReduced || !autoScroll || shelfPaused) return;
+    const id = setInterval(() => {
+      const el = shelfRef.current;
+      if (!el) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (el.scrollLeft >= maxScroll - 8) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 410, behavior: "smooth" });
+      }
+    }, 3200);
+    return () => clearInterval(id);
+  }, [prefersReduced, autoScroll, shelfPaused]);
 
   const sendRequest = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -135,6 +152,13 @@ export default function HomePage() {
             <div className={styles.shelfControls}>
               <button
                 type="button"
+                className={styles.pauseBtn}
+                onClick={() => setAutoScroll((v) => !v)}
+              >
+                {autoScroll ? "Pause" : "Play"}
+              </button>
+              <button
+                type="button"
                 className={styles.chevronBtn}
                 onClick={() => scrollShelf(-1)}
                 aria-label="Scroll projects left"
@@ -153,7 +177,14 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div ref={shelfRef} className={styles.horizontalShelf}>
+        <div
+          ref={shelfRef}
+          className={styles.horizontalShelf}
+          onMouseEnter={() => setShelfPaused(true)}
+          onMouseLeave={() => setShelfPaused(false)}
+          onFocus={() => setShelfPaused(true)}
+          onBlur={() => setShelfPaused(false)}
+        >
           {SITE_DATA.collections.map((item) => {
             const isDarkCard = item.id === "sentinelx" || item.id === "mysterystay";
             return (

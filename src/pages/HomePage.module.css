@@ -152,7 +152,24 @@
 
 .shelfControls {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
+}
+
+.pauseBtn {
+  min-height: 36px;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--apple-border);
+  background-color: var(--apple-surface);
+  color: var(--apple-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pauseBtn:hover {
+  background-color: #E8E8ED;
 }
 
 .chevronBtn {
