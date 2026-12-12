@@ -31,7 +31,7 @@
   --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
 
   /* Layout */
-  --container-max: 1080px;
-  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 2.5vw, 2.25rem);
   --header-height: 48px;
 }
