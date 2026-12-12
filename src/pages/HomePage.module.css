@@ -453,37 +453,53 @@
   border-color: var(--apple-ink);
 }
 
-.skillsGrid {
+.compactStackGrid {
+  margin-top: 1.25rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.875rem;
 }
 
-.skillCard {
+.compactStackCard {
   background-color: var(--apple-surface);
   border-radius: 14px;
-  padding: 0.875rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  padding: 1rem 1.125rem;
   box-shadow: var(--apple-shadow);
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
 }
 
-.skillDot {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.skillName {
+.compactStackTitle {
   font-size: 0.9375rem;
   font-weight: 600;
 }
 
-.skillCat {
+.compactStackPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.compactPill {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background-color: var(--apple-bg);
   font-size: 0.75rem;
-  color: var(--apple-ink-muted);
+  font-weight: 500;
+  color: var(--apple-ink);
+}
+
+@media (max-width: 960px) {
+  .compactStackGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .compactStackGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 960px) {

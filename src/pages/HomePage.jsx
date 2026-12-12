@@ -21,7 +21,6 @@ export default function HomePage() {
   const layers = SITE_DATA.requestTraceLayers;
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
   const [isTracing, setIsTracing] = useState(false);
-  const [selectedSkillFilter, setSelectedSkillFilter] = useState("all");
   const [stackExpanded, setStackExpanded] = useState(false);
   const timerRef = useRef(null);
 
@@ -59,13 +58,6 @@ export default function HomePage() {
   };
 
   const activeLayer = layers[activeLayerIdx];
-  const allSkills = SITE_DATA.skills.flatMap((g) =>
-    g.items.map((item) => ({ ...item, category: g.category }))
-  );
-  const visibleSkills =
-    selectedSkillFilter === "all"
-      ? allSkills
-      : allSkills.filter((s) => s.projects.includes(selectedSkillFilter));
 
   return (
     <>
@@ -294,7 +286,7 @@ export default function HomePage() {
                 aria-expanded={stackExpanded}
                 onClick={() => setStackExpanded((v) => !v)}
               >
-                {stackExpanded ? "Hide technical stack" : `Show technical stack (${allSkills.length})`}
+                {stackExpanded ? "Hide stack" : "Show stack"}
               </button>
               <Link to="/stack" className={styles.blueLink}>
                 Open full page &rsaquo;
@@ -303,42 +295,19 @@ export default function HomePage() {
           </div>
 
           {stackExpanded ? (
-            <div style={{ marginTop: "1.5rem" }}>
-              <div className={styles.filterPills} role="group" aria-label="Filter skills by project">
-                <button
-                  type="button"
-                  className={`${styles.filterPill} ${selectedSkillFilter === "all" ? styles.filterPillActive : ""}`}
-                  onClick={() => setSelectedSkillFilter("all")}
-                >
-                  All skills
-                </button>
-                {SITE_DATA.collections.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`${styles.filterPill} ${selectedSkillFilter === c.id ? styles.filterPillActive : ""}`}
-                    onClick={() => setSelectedSkillFilter(c.id)}
-                  >
-                    {c.title}
-                  </button>
-                ))}
-              </div>
-
-              <div className={styles.skillsGrid}>
-                {visibleSkills.map((skill) => (
-                  <div key={skill.name} className={styles.skillCard}>
-                    <span
-                      className={styles.skillDot}
-                      style={{ backgroundColor: skill.swatch }}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className={styles.skillName}>{skill.name}</p>
-                      <p className={styles.skillCat}>{skill.category}</p>
-                    </div>
+            <div className={styles.compactStackGrid}>
+              {SITE_DATA.skills.map((group) => (
+                <div key={group.category} className={styles.compactStackCard}>
+                  <h3 className={styles.compactStackTitle}>{group.category}</h3>
+                  <div className={styles.compactStackPills}>
+                    {group.items.map((item) => (
+                      <span key={item.name} className={styles.compactPill}>
+                        {item.name}
+                      </span>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           ) : null}
         </div>
