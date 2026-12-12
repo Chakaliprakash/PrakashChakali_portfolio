@@ -30,11 +30,9 @@ export default function ProjectMedia({
     <motion.div
       className={styles.wrap}
       style={{ "--media-bg": bg, "--media-fg": fg }}
-      initial={prefersReduced || !revealOnScroll ? false : { clipPath: "inset(0 100% 0 0)" }}
-      whileInView={revealOnScroll ? { clipPath: "inset(0 0% 0 0)" } : undefined}
-      animate={!revealOnScroll ? { clipPath: "inset(0 0% 0 0)" } : undefined}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: prefersReduced ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: prefersReduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
       onPointerMove={onMove}
       onPointerLeave={() => setCursor((c) => ({ ...c, active: false }))}
     >

@@ -28,9 +28,8 @@ export default function ArchitectureDiagram({ nodes, fg }) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   initial={prefersReduced ? false : { pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: prefersReduced ? 0 : 0.55, delay: idx * 0.14 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: prefersReduced ? 0 : 0.5, delay: idx * 0.12 }}
                 />
               </svg>
             ) : null}

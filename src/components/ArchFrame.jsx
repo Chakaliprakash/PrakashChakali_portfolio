@@ -18,10 +18,9 @@ export default function ArchFrame({
     <motion.figure
       className={styles.frame}
       style={{ "--frame-tint": tint, "--frame-ink": ink }}
-      initial={prefersReduced ? false : { clipPath: "inset(100% 0 0 0)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0 0 0)", opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: prefersReduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: prefersReduced ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className={styles.arch}>
         {!imgFailed ? (

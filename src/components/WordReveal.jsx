@@ -20,12 +20,11 @@ export default function WordReveal({ as = "h2", text, className = "" }) {
         >
           <motion.span
             style={{ display: "inline-block" }}
-            initial={{ y: "105%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, amount: 0.3 }}
+            initial={{ y: "40%", opacity: 0 }}
+            animate={{ y: "0%", opacity: 1 }}
             transition={{
-              duration: 0.45,
-              delay: idx * 0.035,
+              duration: 0.4,
+              delay: idx * 0.03,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
