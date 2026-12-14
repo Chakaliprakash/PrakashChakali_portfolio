@@ -286,6 +286,18 @@ export default function HomePage() {
                 <img src="/icons/hackerrank.svg" alt="HackerRank" className={styles.codingLogo} />
                 <span>59</span>
               </a>
+
+              <a
+                href={SITE_DATA.person.links.takeuforward}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.codingBadgeLink}
+                aria-label="takeUforward profile (121 solved)"
+                title="takeUforward (121 solved)"
+              >
+                <img src="/icons/takeuforward.svg" alt="takeUforward" className={styles.codingLogo} />
+                <span>121</span>
+              </a>
             </div>
           </div>
         </div>

@@ -18,6 +18,7 @@ export const SITE_DATA = {
       linkedin: "https://www.linkedin.com/in/prakash-chakali-753b82292/",
       leetcode: "https://leetcode.com/u/6KQA49DFWL/",
       hackerrank: "https://www.hackerrank.com/profile/prakashchakali61",
+      takeuforward: "https://takeuforward.org/profile/prakash_chakali",
     },
   },
 
