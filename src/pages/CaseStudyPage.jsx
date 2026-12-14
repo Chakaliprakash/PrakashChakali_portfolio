@@ -108,12 +108,41 @@ export default function CaseStudyPage() {
           <ArchitectureDiagram nodes={project.architectureNodes} fg="#1D1D1F" />
         </div>
 
-        <div className={styles.caseBlock}>
-          <h2>Interactive simulation</h2>
-          <Suspense fallback={<p>Loading simulation...</p>}>
-            <DemoComponent />
-          </Suspense>
-        </div>
+        {DemoComponent ? (
+          <div className={styles.caseBlock}>
+            <h2>Interactive simulation</h2>
+            <Suspense fallback={<p>Loading simulation...</p>}>
+              <DemoComponent />
+            </Suspense>
+          </div>
+        ) : (
+          <div className={styles.caseBlock}>
+            <h2>Repository &amp; deployment</h2>
+            <p style={{ color: "var(--apple-ink-muted)" }}>
+              Explore the complete implementation on GitHub{project.liveUrl ? " or launch the live deployment." : "."}
+            </p>
+            <div className={styles.workCardLinks}>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.workCardBtn}
+              >
+                Open GitHub repository
+              </a>
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.workCardBtnSecondary}
+                >
+                  Open live demo
+                </a>
+              ) : null}
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );
