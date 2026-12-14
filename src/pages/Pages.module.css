@@ -208,11 +208,12 @@
 }
 
 .credBox {
-  padding: 1.75rem;
-  border-radius: 18px;
+  padding: 1.25rem;
+  border-radius: 16px;
   background-color: var(--apple-surface);
   box-shadow: var(--apple-shadow);
   display: grid;
+  align-content: start;
   gap: 0.5rem;
 }
 

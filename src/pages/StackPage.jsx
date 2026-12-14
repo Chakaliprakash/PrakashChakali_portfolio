@@ -1,10 +1,15 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { SITE_DATA } from "../data/portfolio";
 import PageMeta from "../components/PageMeta";
 import styles from "./Pages.module.css";
 
 export default function StackPage() {
   const [selectedProject, setSelectedProject] = useState("all");
+  const activeProject =
+    selectedProject === "all"
+      ? null
+      : SITE_DATA.collections.find((c) => c.id === selectedProject);
 
   return (
     <section className={styles.band}>
@@ -39,6 +44,32 @@ export default function StackPage() {
           ))}
         </div>
 
+        {activeProject ? (
+          <div className={styles.workCardLinks} style={{ marginBottom: "1.25rem" }}>
+            <Link to={`/work/${activeProject.id}`} className={styles.workCardBtn}>
+              {activeProject.title} case study
+            </Link>
+            <a
+              href={activeProject.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.workCardBtnSecondary}
+            >
+              GitHub repository
+            </a>
+            {activeProject.liveUrl ? (
+              <a
+                href={activeProject.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.workCardBtnSecondary}
+              >
+                Live demo
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+
         <div className={styles.workCards}>
           {SITE_DATA.skills.map((group) => {
             const items =
@@ -49,28 +80,30 @@ export default function StackPage() {
 
             return (
               <div key={group.category} className={styles.credBox}>
-                <h2 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>{group.category}</h2>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                <h2 style={{ fontSize: "1.125rem", marginBottom: "0.25rem" }}>{group.category}</h2>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "0.4375rem" }}>
                   {items.map((item) => (
                     <span
                       key={item.name}
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
-                        gap: "0.5rem",
-                        padding: "0.375rem 0.75rem",
+                        gap: "0.4rem",
+                        padding: "0.3rem 0.6875rem",
                         borderRadius: "999px",
                         backgroundColor: "var(--apple-bg)",
-                        fontSize: "0.875rem",
+                        fontSize: "0.8125rem",
                         fontWeight: 500,
+                        lineHeight: 1.2,
                       }}
                     >
                       <span
                         style={{
-                          width: "10px",
-                          height: "10px",
+                          width: "9px",
+                          height: "9px",
                           borderRadius: "3px",
                           backgroundColor: item.swatch,
+                          flexShrink: 0,
                         }}
                         aria-hidden="true"
                       />
