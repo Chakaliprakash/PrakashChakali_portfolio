@@ -10,17 +10,17 @@ import styles from "./Pages.module.css";
 
 export default function WorkPage() {
   const { prefersReduced } = useCapabilities();
-  const [selectedTech, setSelectedTech] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const allTech = [
+  const categories = [
     "All",
-    ...Array.from(new Set(SITE_DATA.collections.flatMap((c) => c.stack))),
+    ...Array.from(new Set(SITE_DATA.collections.map((c) => c.category))),
   ];
 
   const filtered =
-    selectedTech === "All"
+    selectedCategory === "All"
       ? SITE_DATA.collections
-      : SITE_DATA.collections.filter((c) => c.stack.includes(selectedTech));
+      : SITE_DATA.collections.filter((c) => c.category === selectedCategory);
 
   return (
     <section className={styles.band}>
@@ -30,23 +30,27 @@ export default function WorkPage() {
       />
 
       <div className="container">
-        <WordReveal as="h1" text="Selected work" className={styles.sectionHeading} />
+        <WordReveal as="h1" text="Projects" className={styles.sectionHeading} />
         <p className={styles.lead}>
-          Filter collections by technology, or open any case study for architecture diagrams and interactive simulations.
+          Filter by category, or open any case study for architecture diagrams and live simulations.
         </p>
 
-        <div className={styles.filterBar} role="group" aria-label="Filter projects by technology">
-          {allTech.map((tech) => {
-            const active = selectedTech === tech;
+        <div className={styles.filterBar} role="group" aria-label="Filter projects by category">
+          {categories.map((cat) => {
+            const active = selectedCategory === cat;
+            const count =
+              cat === "All"
+                ? SITE_DATA.collections.length
+                : SITE_DATA.collections.filter((c) => c.category === cat).length;
             return (
               <button
-                key={tech}
+                key={cat}
                 type="button"
                 aria-pressed={active}
                 className={`${styles.filterChip} ${active ? styles.filterChipActive : ""}`}
-                onClick={() => setSelectedTech(tech)}
+                onClick={() => setSelectedCategory(cat)}
               >
-                {tech}
+                {cat} ({count})
               </button>
             );
           })}

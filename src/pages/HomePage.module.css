@@ -36,6 +36,21 @@
   font-size: 0.875rem;
 }
 
+.avatarBtn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: zoom-in;
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-apple);
+}
+
+.avatarBtn:hover {
+  transform: scale(1.04);
+}
+
 .avatarRound {
   width: 112px;
   height: 112px;
@@ -44,6 +59,7 @@
   border: 2px solid var(--apple-border);
   box-shadow: var(--apple-shadow);
   flex-shrink: 0;
+  display: block;
 }
 
 .pcBadge,
@@ -83,11 +99,41 @@
   text-decoration: underline;
 }
 
+.codingProfilesRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.codingBadgeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--apple-ink);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-apple), opacity 0.2s var(--ease-apple);
+}
+
+.codingBadgeLink:hover {
+  transform: translateY(-1px);
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.codingLogo {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 /* Category Strip */
 .categoryStrip {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.875rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 .categoryCard {
@@ -262,10 +308,12 @@
 
 .cardMedia {
   display: block;
-  height: 185px;
+  width: calc(100% - 1.75rem);
+  aspect-ratio: 16 / 10;
   margin: 0 0.875rem 0.875rem;
   border-radius: 12px;
   overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.06);
 }
 
 .expHead {
@@ -288,6 +336,27 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
+}
+
+.cardTechRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.cardTechTag {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--apple-ink-muted);
+}
+
+.productCardDark .cardTechTag {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #D2D2D7;
 }
 
 .cardActionPrimary,
@@ -335,6 +404,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -540,5 +610,201 @@
 
   .shelfControls {
     display: none;
+  }
+}
+
+/* Profile Photo Lightbox */
+.picModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background-color: rgba(17, 17, 20, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.picModalCard {
+  position: relative;
+  background-color: var(--apple-surface);
+  border-radius: 22px;
+  padding: 1rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  max-width: min(90vw, 480px);
+  width: 100%;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.picModalClose {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(17, 17, 20, 0.72);
+  color: #FFFFFF;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picModalClose:hover {
+  background-color: var(--apple-ink);
+}
+
+.picModalImg {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.picModalMeta {
+  padding: 0 0.375rem 0.25rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.picModalName {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--apple-ink);
+}
+
+.picModalSub {
+  font-size: 0.875rem;
+  color: var(--apple-ink-muted);
+}
+
+.ghHeaderActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.certCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background-color: var(--apple-bg);
+  border: 1px solid var(--apple-border-subtle);
+}
+
+.certImg {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.certBody {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.certTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--apple-ink);
+  line-height: 1.3;
+}
+
+.certIssuer {
+  font-size: 0.8125rem;
+  color: var(--apple-ink-muted);
+}
+
+.ghRepoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.ghRepoCard {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: var(--apple-bg);
+  border: 1px solid var(--apple-border-subtle);
+  transition: transform 0.2s var(--ease-apple), border-color 0.2s var(--ease-apple);
+}
+
+.ghRepoCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--apple-blue);
+}
+
+.ghRepoTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ghRepoName {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--apple-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ghRepoLang {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--apple-blue);
+  flex-shrink: 0;
+}
+
+.ghRepoDesc {
+  font-size: 0.8125rem;
+  color: var(--apple-ink-muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .certGrid,
+  .ghRepoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .certGrid,
+  .ghRepoGrid {
+    grid-template-columns: 1fr;
   }
 }

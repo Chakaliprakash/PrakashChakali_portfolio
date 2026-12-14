@@ -41,6 +41,13 @@ export default function Header() {
           >
             GitHub
           </a>
+          <a
+            href={SITE_DATA.person.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
         </nav>
 
         <div className={styles.actions}>
@@ -79,6 +86,14 @@ export default function Header() {
             onClick={() => setMobileOpen(false)}
           >
             GitHub
+          </a>
+          <a
+            href={SITE_DATA.person.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+          >
+            LinkedIn
           </a>
         </nav>
       ) : null}

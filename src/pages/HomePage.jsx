@@ -8,6 +8,7 @@ import styles from "./HomePage.module.css";
 
 const CATEGORY_SHELF = [
   { label: "Java & Spring Boot", iconSrc: "/icons/cat-java.png", to: "/work" },
+  { label: "DSA & Algorithms", iconSrc: "/icons/cert-dsa.svg", to: "/work/dsa-contest-arena" },
   { label: "Security & Auth", iconSrc: "/icons/cat-security.png", to: "/work/bidsecure" },
   { label: "Database Internals", iconSrc: "/icons/cat-database.png", to: "/work/minidb" },
   { label: "AI & Retrieval", iconSrc: "/icons/cat-ai.png", to: "/work/citewise" },
@@ -22,8 +23,13 @@ export default function HomePage() {
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
   const [isTracing, setIsTracing] = useState(false);
   const [stackExpanded, setStackExpanded] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("All");
   const [autoScroll, setAutoScroll] = useState(true);
   const [shelfPaused, setShelfPaused] = useState(false);
+  const [picOpen, setPicOpen] = useState(false);
+  const [ghProfile, setGhProfile] = useState(null);
+  const [ghRepos, setGhRepos] = useState([]);
+  const [leetcodeSolved, setLeetcodeSolved] = useState(78);
   const timerRef = useRef(null);
   const scrollDirRef = useRef(1);
   const manualOverrideUntilRef = useRef(0);
@@ -32,6 +38,80 @@ export default function HomePage() {
   useEffect(() => {
     shelfPausedRef.current = shelfPaused;
   }, [shelfPaused]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const featuredRepoNames = new Set([
+      "Chakaliprakash",
+      "PrakashChakali_portfolio",
+      "Valentine-s-Surprise-",
+      "MysteryStay",
+      "mystery_stay",
+      "SentinelX",
+      "CiteWise",
+      "DSA-Contest-Arena",
+      "MiniDB",
+      "LogSentry",
+      "Finix_BankingFInancialTransaction",
+      "SpringAI",
+    ]);
+    const fallbackByName = new Map(
+      SITE_DATA.otherGithubRepos.map((item) => [item.name, item])
+    );
+
+    Promise.all([
+      fetch("https://api.github.com/users/Chakaliprakash").then((r) => (r.ok ? r.json() : null)),
+      fetch("https://api.github.com/users/Chakaliprakash/repos?per_page=100&sort=updated").then(
+        (r) => (r.ok ? r.json() : null)
+      ),
+    ])
+      .then(([profile, repos]) => {
+        if (cancelled) return;
+        if (profile && typeof profile.public_repos === "number") {
+          setGhProfile(profile);
+        }
+        if (Array.isArray(repos)) {
+          const additional = repos
+            .filter((repo) => !repo.fork && !featuredRepoNames.has(repo.name))
+            .slice(0, 6)
+            .map((repo) => {
+              const meta = fallbackByName.get(repo.name);
+              return {
+                id: repo.id,
+                name: meta ? meta.title : repo.name,
+                language: repo.language || meta?.language || "",
+                description:
+                  repo.description ||
+                  meta?.description ||
+                  "Public engineering repository on GitHub.",
+                html_url: repo.html_url,
+              };
+            });
+          setGhRepos(additional);
+        }
+      })
+      .catch(() => {});
+    fetch("https://leetcode-api-faisalshohag.vercel.app/6KQA49DFWL")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d && typeof d.totalSolved === "number") {
+          setLeetcodeSolved(d.totalSolved);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!picOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setPicOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [picOpen]);
 
   useEffect(() => {
     return () => {
@@ -47,15 +127,15 @@ export default function HomePage() {
     let rafId = 0;
     let lastTime = performance.now();
     let virtualScroll = el.scrollLeft;
-    let currentSpeed = shelfPausedRef.current ? 0 : 24;
-    const baseSpeed = 24;
+    let currentSpeed = shelfPausedRef.current ? 0 : 15;
+    const baseSpeed = 15;
 
     const tick = (now) => {
       const dt = Math.min(now - lastTime, 64);
       lastTime = now;
 
       const targetSpeed = shelfPausedRef.current ? 0 : baseSpeed;
-      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 0.008);
+      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 0.0045);
 
       if (now < manualOverrideUntilRef.current || currentSpeed <= 0.05) {
         virtualScroll = el.scrollLeft;
@@ -111,6 +191,22 @@ export default function HomePage() {
   };
 
   const activeLayer = layers[activeLayerIdx];
+  const projectCategories = [
+    "All",
+    ...Array.from(new Set(SITE_DATA.collections.map((c) => c.category))),
+  ];
+  const visibleProjects =
+    activeCategory === "All"
+      ? SITE_DATA.collections
+      : SITE_DATA.collections.filter((c) => c.category === activeCategory);
+
+  const handleCategorySelect = (category) => {
+    setActiveCategory(category);
+    scrollDirRef.current = 1;
+    if (shelfRef.current) {
+      shelfRef.current.scrollLeft = 0;
+    }
+  };
 
   return (
     <>
@@ -131,11 +227,18 @@ export default function HomePage() {
 
           <div className={styles.specialistCol}>
             <div className={styles.specialistItem}>
-              <img
-                src="/images/profile.jpg"
-                alt="Prakash Chakali"
-                className={styles.avatarRound}
-              />
+              <button
+                type="button"
+                className={styles.avatarBtn}
+                onClick={() => setPicOpen(true)}
+                aria-label="Open profile photo preview"
+              >
+                <img
+                  src="/images/profile.jpg"
+                  alt="Prakash Chakali"
+                  className={styles.avatarRound}
+                />
+              </button>
               <div>
                 <p className={styles.specLabel}>Need a backend engineer?</p>
                 <Link to="/contact" className={styles.blueLink}>
@@ -157,6 +260,32 @@ export default function HomePage() {
                   View Resume PDF &rsaquo;
                 </a>
               </div>
+            </div>
+
+            <div className={styles.codingProfilesRow}>
+              <a
+                href={SITE_DATA.person.links.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.codingBadgeLink}
+                aria-label={`LeetCode profile (${leetcodeSolved} solved)`}
+                title={`LeetCode (${leetcodeSolved} solved)`}
+              >
+                <img src="/icons/leetcode.svg" alt="LeetCode" className={styles.codingLogo} />
+                <span>{leetcodeSolved}</span>
+              </a>
+
+              <a
+                href={SITE_DATA.person.links.hackerrank}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.codingBadgeLink}
+                aria-label="HackerRank profile (59 solved)"
+                title="HackerRank (59 solved)"
+              >
+                <img src="/icons/hackerrank.svg" alt="HackerRank" className={styles.codingLogo} />
+                <span>59</span>
+              </a>
             </div>
           </div>
         </div>
@@ -211,19 +340,41 @@ export default function HomePage() {
               </button>
             </div>
           </div>
+
+          <div className={styles.filterPills} role="group" aria-label="Filter projects by category">
+            {projectCategories.map((category) => {
+              const count =
+                category === "All"
+                  ? SITE_DATA.collections.length
+                  : SITE_DATA.collections.filter((c) => c.category === category).length;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={activeCategory === category}
+                  className={`${styles.filterPill} ${
+                    activeCategory === category ? styles.filterPillActive : ""
+                  }`}
+                  onClick={() => handleCategorySelect(category)}
+                >
+                  {category} ({count})
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div
           ref={shelfRef}
           className={`${styles.horizontalShelf} ${
-            autoScroll && !shelfPaused && !prefersReduced ? styles.horizontalShelfRolling : ""
+            autoScroll && !prefersReduced ? styles.horizontalShelfRolling : ""
           }`}
           onMouseEnter={() => setShelfPaused(true)}
           onMouseLeave={() => setShelfPaused(false)}
           onFocus={() => setShelfPaused(true)}
           onBlur={() => setShelfPaused(false)}
         >
-          {SITE_DATA.collections.map((item) => {
+          {visibleProjects.map((item) => {
             const isDarkCard = item.id === "sentinelx" || item.id === "mysterystay";
             return (
               <article
@@ -269,7 +420,7 @@ export default function HomePage() {
                   className={styles.cardMedia}
                   aria-label={`${item.title} case study`}
                 >
-                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                 </Link>
               </article>
             );
@@ -447,14 +598,114 @@ export default function HomePage() {
             <p className={styles.cardSub}>
               {SITE_DATA.about.education.degree} ({SITE_DATA.about.education.period} · {SITE_DATA.about.education.cgpa})
             </p>
-            <ul className={styles.bulletList}>
+            <div className={styles.certGrid}>
               {SITE_DATA.about.certifications.map((cert) => (
-                <li key={cert}>{cert}</li>
+                <div key={cert.title} className={styles.certCard}>
+                  <img
+                    src={cert.image}
+                    alt={cert.issuer}
+                    className={styles.certImg}
+                    loading="lazy"
+                  />
+                  <div className={styles.certBody}>
+                    <strong className={styles.certTitle}>{cert.title}</strong>
+                    <span className={styles.certIssuer}>{cert.issuer}</span>
+                  </div>
+                </div>
               ))}
-            </ul>
+            </div>
+          </div>
+
+          <div className={styles.appleCard} style={{ marginTop: "1.25rem" }}>
+            <div className={styles.expHead}>
+              <div>
+                <p className={styles.cardEyebrow}>MORE ON GITHUB · ADDITIONAL REPOSITORIES</p>
+                <h3 className={styles.cardTitle}>
+                  @Chakaliprakash{" "}
+                  {ghProfile ? `(${ghProfile.public_repos} Public Repositories)` : "(18 Public Repositories)"}
+                </h3>
+                <p className={styles.cardSub}>
+                  Additional repositories beyond the featured projects above.
+                </p>
+              </div>
+              <div className={styles.ghHeaderActions}>
+                <a
+                  href={SITE_DATA.person.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.cardActionLink}
+                >
+                  LinkedIn &rsaquo;
+                </a>
+                <a
+                  href={SITE_DATA.person.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.primaryPill}
+                >
+                  Open GitHub &rsaquo;
+                </a>
+              </div>
+            </div>
+            <div className={styles.ghRepoGrid}>
+              {(ghRepos.length > 0
+                ? ghRepos
+                : SITE_DATA.otherGithubRepos.map((r) => ({
+                    id: r.name,
+                    name: r.title,
+                    description: r.description,
+                    language: r.language,
+                    html_url: r.html_url,
+                  }))
+              ).map((repo) => (
+                <a
+                  key={repo.id || repo.name}
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.ghRepoCard}
+                >
+                  <div className={styles.ghRepoTop}>
+                    <strong className={styles.ghRepoName}>{repo.name}</strong>
+                    {repo.language ? <span className={styles.ghRepoLang}>{repo.language}</span> : null}
+                  </div>
+                  <p className={styles.ghRepoDesc}>{repo.description}</p>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      {picOpen ? (
+        <div
+          className={styles.picModalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Profile photo preview"
+          onClick={() => setPicOpen(false)}
+        >
+          <div className={styles.picModalCard} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.picModalClose}
+              onClick={() => setPicOpen(false)}
+              aria-label="Close profile photo preview"
+            >
+              &times;
+            </button>
+            <img
+              src="/images/profile.jpg"
+              alt="Prakash Chakali"
+              className={styles.picModalImg}
+            />
+            <div className={styles.picModalMeta}>
+              <p className={styles.picModalName}>{SITE_DATA.person.name}</p>
+              <p className={styles.picModalSub}>{SITE_DATA.person.role} · {SITE_DATA.person.location}</p>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

@@ -15,7 +15,9 @@ export const SITE_DATA = {
     web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || "",
     links: {
       github: "https://github.com/Chakaliprakash",
-      linkedin: "",
+      linkedin: "https://www.linkedin.com/in/prakash-chakali-753b82292/",
+      leetcode: "https://leetcode.com/u/6KQA49DFWL/",
+      hackerrank: "https://www.hackerrank.com/profile/prakashchakali61",
     },
   },
 
@@ -127,13 +129,14 @@ export const SITE_DATA = {
     {
       id: "mysterystay",
       title: "MysteryStay",
+      category: "Full-Stack",
       subtitle: "Hotel Inventory Brokerage Platform",
       status: "Live",
       bg: "#5B2A4E",
       fg: "#F2B6C6",
       surface: "#4C2141",
       border: "rgba(242, 182, 198, 0.28)",
-      image: "/images/mysterystay.jpg",
+      image: "/images/mysterystay.webp",
       problem:
         "Hotels carry perishable unsold room inventory, yet public discounting erodes brand pricing parity.",
       solution:
@@ -156,13 +159,14 @@ export const SITE_DATA = {
     {
       id: "bidsecure",
       title: "BidSecure",
+      category: "Java & Backend",
       subtitle: "Secure Real-Time Auction Backend",
       status: "Backend System",
       bg: "#B93A22",
       fg: "#F7F6F2",
       surface: "#9F301B",
       border: "rgba(247, 246, 242, 0.28)",
-      image: "/images/projects.jpg",
+      image: "/images/bidsecure.jpg",
       problem:
         "Simultaneous bid submissions can cause lost updates, race conditions, and unauthorized state mutations.",
       solution:
@@ -185,13 +189,14 @@ export const SITE_DATA = {
     {
       id: "minidb",
       title: "MiniDB",
+      category: "Core Java & Systems",
       subtitle: "In-Memory SQL Database Engine",
       status: "Core Java",
       bg: "#1F4D3A",
       fg: "#F2DC5D",
       surface: "#183E2E",
       border: "rgba(242, 220, 93, 0.28)",
-      image: "/images/skills.jpg",
+      image: "/images/minidb.jpg",
       problem:
         "High-level ORMs hide how SQL tokenization, query parsing, indexing, and row storage work internally.",
       solution:
@@ -214,13 +219,14 @@ export const SITE_DATA = {
     {
       id: "sentinelx",
       title: "SentinelX",
+      category: "Security",
       subtitle: "Cybersecurity Detection Platform",
       status: "In development",
       bg: "#1F2A63",
       fg: "#8FD0E8",
       surface: "#182150",
       border: "rgba(143, 208, 232, 0.28)",
-      image: "/images/hero.jpg",
+      image: "/images/sentinelx.jpg",
       problem:
         "Security teams face noisy login anomalies and duplicate alerts across distributed ingestion endpoints.",
       solution:
@@ -243,13 +249,14 @@ export const SITE_DATA = {
     {
       id: "citewise",
       title: "CiteWise",
+      category: "AI & Data",
       subtitle: "AI-Powered Document Research Platform",
       status: "Codegnan Hackathon Build",
       bg: "#F2DC5D",
       fg: "#1F2A63",
       surface: "#E7CF49",
       border: "rgba(31, 42, 99, 0.24)",
-      image: "/images/about.jpg",
+      image: "/images/citewise.jpg",
       problem:
         "General LLM responses often lack verifiable grounding in uploaded source documents.",
       solution:
@@ -268,6 +275,126 @@ export const SITE_DATA = {
       stack: ["Java 21", "Spring Boot", "Gemini API", "React", "Data Structures"],
       githubUrl: "https://github.com/Chakaliprakash/CiteWise",
       liveUrl: "https://citewise-theta.vercel.app",
+    },
+    {
+      id: "dsa-contest-arena",
+      title: "DSA Contest Arena",
+      category: "Full-Stack",
+      subtitle: "Competitive Programming Practice Workspace",
+      status: "Live",
+      bg: "#1F2A63",
+      fg: "#F7F6F2",
+      surface: "#182150",
+      border: "rgba(247, 246, 242, 0.24)",
+      image: "/images/dsa-contest-arena.jpg",
+      problem:
+        "Tracking upcoming coding contests and practice problems across Codeforces, CodeChef, and LeetCode requires switching between multiple tabs.",
+      solution:
+        "A contest-first practice dashboard that aggregates Codeforces, CodeChef, and LeetCode contests and problem sets into a single focused workspace.",
+      decisions: [
+        "Unified contest schedules and problem filtering across multiple competitive programming platforms.",
+        "Built responsive client-side state for fast filtering by platform, difficulty, and status.",
+        "Deployed as a fast static web application with clean keyboard navigation.",
+      ],
+      architectureNodes: [
+        { label: "Platform Feeds", sub: "CF / CC / LC" },
+        { label: "Filter Engine", sub: "Platform & Status" },
+        { label: "Practice View", sub: "Contest Workspace" },
+        { label: "Vercel Edge", sub: "Static Delivery" },
+      ],
+      stack: ["JavaScript", "React.js", "REST APIs", "HTML5", "CSS3", "DSA"],
+      githubUrl: "https://github.com/Chakaliprakash/DSA-Contest-Arena",
+      liveUrl: "https://dsa-contest-arena.vercel.app",
+    },
+    {
+      id: "logsentry",
+      title: "LogSentry",
+      category: "Core Java & Systems",
+      subtitle: "Multithreaded Log Analyzer & Search Engine",
+      status: "Core Java",
+      bg: "#1F4D3A",
+      fg: "#F7F6F2",
+      surface: "#183E2E",
+      border: "rgba(247, 246, 242, 0.24)",
+      image: "/images/logsentry.jpg",
+      problem:
+        "Scanning large application log files sequentially is slow when filtering across severity levels and error keywords.",
+      solution:
+        "A Core Java multithreaded log analyzer for parallel keyword search, severity-level filtering, and structured log summaries.",
+      decisions: [
+        "Partitioned log scanning across worker threads using Core Java concurrency primitives.",
+        "Implemented keyword search combined with severity-level filtering (INFO, WARN, ERROR).",
+        "Generated structured summaries of matching log entries without external dependencies.",
+      ],
+      architectureNodes: [
+        { label: "Log Files", sub: "Buffered I/O" },
+        { label: "Thread Pool", sub: "Parallel Scan" },
+        { label: "Filter Pipeline", sub: "Keyword + Level" },
+        { label: "Summary", sub: "Structured Output" },
+      ],
+      stack: ["Core Java", "Multithreading", "Concurrency", "Data Structures"],
+      githubUrl: "https://github.com/Chakaliprakash/LogSentry",
+      liveUrl: "",
+    },
+    {
+      id: "finix",
+      title: "Finix",
+      category: "Java & Backend",
+      subtitle: "Banking & Financial Transaction System",
+      status: "Java Backend",
+      bg: "#1B1A1E",
+      fg: "#F2DC5D",
+      surface: "#2A292E",
+      border: "rgba(242, 220, 93, 0.24)",
+      image: "/images/finix.jpg",
+      problem:
+        "Managing multiple account types—savings, current, and fixed deposits—requires strict domain modeling and consistent transaction validation.",
+      solution:
+        "A Java banking domain and interactive dashboard for savings, current, and fixed-deposit accounts with structured transaction workflows.",
+      decisions: [
+        "Modeled distinct account rules for savings, current, and fixed-deposit accounts using OOP.",
+        "Enforced balance validation and atomic transaction state transitions.",
+        "Paired the Java backend domain with an interactive account and transaction view.",
+      ],
+      architectureNodes: [
+        { label: "Account UI", sub: "Balances & Flows" },
+        { label: "Domain Model", sub: "Savings / Current / FD" },
+        { label: "Validation", sub: "Balance & Rules" },
+        { label: "Ledger", sub: "Transaction History" },
+      ],
+      stack: ["Java", "OOP", "SQL", "REST APIs", "MySQL"],
+      githubUrl: "https://github.com/Chakaliprakash/Finix_BankingFInancialTransaction",
+      liveUrl: "",
+    },
+    {
+      id: "springai",
+      title: "SpringAI",
+      category: "AI & Data",
+      subtitle: "Java 21 Generative AI Integration Service",
+      status: "Java 21 · Spring AI",
+      bg: "#5B2A4E",
+      fg: "#F7F6F2",
+      surface: "#4C2141",
+      border: "rgba(247, 246, 242, 0.24)",
+      image: "/images/springai.jpg",
+      problem:
+        "Integrating LLM providers directly into Java microservices often leads to tight coupling and inconsistent prompt handling.",
+      solution:
+        "A Java 21 and Spring Boot application exposing REST endpoints for integrating generative AI providers cleanly through Spring AI.",
+      decisions: [
+        "Used Spring AI abstractions to decouple controller endpoints from underlying model providers.",
+        "Structured clean REST API contracts for prompt submission and response handling.",
+        "Built on Java 21 and Spring Boot for production-style backend integration.",
+      ],
+      architectureNodes: [
+        { label: "REST Client", sub: "Prompt Request" },
+        { label: "Spring Boot", sub: "API Controller" },
+        { label: "Spring AI", sub: "ChatClient Layer" },
+        { label: "LLM Provider", sub: "Generated Output" },
+      ],
+      stack: ["Java 21", "Spring Boot", "Spring AI", "REST APIs", "Generative AI"],
+      githubUrl: "https://github.com/Chakaliprakash/SpringAI",
+      liveUrl: "",
     },
   ],
 
@@ -340,7 +467,7 @@ export const SITE_DATA = {
   internship: {
     role: "Software Development Intern",
     project: "MysteryStay — Full-Stack Hotel Inventory Platform",
-    image: "/images/mysterystay.jpg",
+    image: "/images/mysterystay.webp",
     summary:
       "Built the full-stack MysteryStay platform using Java, Spring Boot, React.js, MySQL, Hibernate, and JPA.",
     highlights: [
@@ -355,7 +482,7 @@ export const SITE_DATA = {
     event: "12-Hour Intensive Hackathon",
     date: "November 2026",
     role: "Full-Stack Team Lead — CiteWise (Team of 3)",
-    image: "/images/about.jpg",
+    image: "/images/citewise.jpg",
     highlights: [
       "Led a three-member team to build CiteWise within 12 hours.",
       "Developed Java 21 and Spring Boot REST APIs for document upload and text extraction.",
@@ -378,10 +505,71 @@ export const SITE_DATA = {
       cgpa: "CGPA: 7.6/10",
     },
     certifications: [
-      "Oracle Cloud Infrastructure 2025 AI Foundations Associate",
-      "Google Cloud Generative AI Program",
-      "Data Structures and Algorithms in Java — Smart Interviews",
-      "Cybersecurity Essentials — Cisco Networking Academy",
+      {
+        title: "Oracle Cloud Infrastructure 2025 AI Foundations Associate",
+        issuer: "Oracle",
+        image: "/icons/cert-oracle.svg",
+      },
+      {
+        title: "Gen AI Academy — Vertex AI, Gemini APIs & Multimodal RAG",
+        issuer: "Google Cloud & Hack2skill · May 2025 (ID: 2025H2S04GENAI-A00269)",
+        image: "/icons/cert-gcp.svg",
+      },
+      {
+        title: "Data Structures and Algorithms in Java",
+        issuer: "Smart Interviews",
+        image: "/icons/cert-dsa.svg",
+      },
+      {
+        title: "Cybersecurity Essentials",
+        issuer: "Cisco Networking Academy",
+        image: "/icons/cert-cisco.svg",
+      },
     ],
   },
+
+  otherGithubRepos: [
+    {
+      name: "PlacementManagement_System-Assessment-",
+      title: "Placement Management System",
+      language: "Java",
+      description: "Java backend assessment project for student placement workflows and tracking.",
+      html_url: "https://github.com/Chakaliprakash/PlacementManagement_System-Assessment-",
+    },
+    {
+      name: "Secure-Digital-Wallet--Banking-API",
+      title: "Secure Digital Wallet & Banking API",
+      language: "JavaScript",
+      description: "Digital wallet and banking API endpoints with secure transfer handling.",
+      html_url: "https://github.com/Chakaliprakash/Secure-Digital-Wallet--Banking-API",
+    },
+    {
+      name: "Dsa_Java",
+      title: "DSA in Java",
+      language: "Java",
+      description: "Curated Data Structures and Algorithms implementations and problem solutions in Java.",
+      html_url: "https://github.com/Chakaliprakash/Dsa_Java",
+    },
+    {
+      name: "AI-Email-Generator",
+      title: "AI Email Generator",
+      language: "JavaScript",
+      description: "Full-stack AI-assisted email composition tool with customizable tone and context.",
+      html_url: "https://github.com/Chakaliprakash/AI-Email-Generator",
+    },
+    {
+      name: "Ecommerce",
+      title: "E-Commerce Application",
+      language: "JavaScript",
+      description: "Web storefront with product catalog, cart state, and order workflows.",
+      html_url: "https://github.com/Chakaliprakash/Ecommerce",
+    },
+    {
+      name: "Leave-Management-System",
+      title: "Leave Management System",
+      language: "Java",
+      description: "Java application for employee leave requests, approvals, and balance tracking.",
+      html_url: "https://github.com/Chakaliprakash/Leave-Management-System",
+    },
+  ],
 };

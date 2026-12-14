@@ -49,7 +49,12 @@ export default function AboutPage() {
             <h2>Certifications</h2>
             <ul className={styles.decisions}>
               {certifications.map((c) => (
-                <li key={c}>{c}</li>
+                <li key={c.title} style={{ display: "flex", alignItems: "center", gap: "0.75rem", paddingLeft: 0 }}>
+                  <img src={c.image} alt={c.issuer} style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0 }} />
+                  <span>
+                    <strong>{c.title}</strong> — {c.issuer}
+                  </span>
+                </li>
               ))}
             </ul>
           </div>
